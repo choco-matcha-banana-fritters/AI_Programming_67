@@ -47,7 +47,7 @@ def save_to_file(city, data, filename):
     """    
     record = {
         "city": city,
-        "data": [data] 
+        "data": data,
     }
     with open(filename, "w") as f:
         json.dump(record, f, indent=2)

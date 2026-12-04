@@ -18,3 +18,7 @@ Solution: At line 26 change ""temperature_unit": "fahrenheit"," to ""temperature
 Bug 4:
 How it was found: Ran print(get_weather((-33.87, 151.21)) only gives temperature result of the current-weather dict, and not full current-weather dict (temperature, windspeed, winddirection, time, ...)
 Solution: At line 32, remove ["temperature"] so it return full current-weather dict
+
+Bug 5:
+How it was found: At line 50, data is in list form as [data]
+Solution: At line 50, change ""data": [data]" to ""data": data"
