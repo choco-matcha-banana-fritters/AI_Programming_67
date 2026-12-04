@@ -10,3 +10,7 @@ Solution: At line 30 changed "=" to "=="
 Bug 2:
 How it was found: Ran print(get_weather(-33.87, 151.21)) and returned "None". API error: 400. Noticed longitude and latitude values are misplaced
 Solution: At line 23 and 24, swapped the value ""latitude": longitude," to ""latitude": latitude,"; and ""longitude": latitude," to ""longitude": longitude,"
+
+Bug 3:
+How it was found: Ran print(get_weather((-33.87, 151.21)) gives result 69.0 and realised temperature is Fahrenheit not Celsius.
+Solution: At line 26 change ""temperature_unit": "fahrenheit"," to ""temperature_unit": "celsius","
