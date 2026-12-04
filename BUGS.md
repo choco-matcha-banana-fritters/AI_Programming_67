@@ -14,3 +14,7 @@ Solution: At line 23 and 24, swapped the value ""latitude": longitude," to ""lat
 Bug 3:
 How it was found: Ran print(get_weather((-33.87, 151.21)) gives result 69.0 and realised temperature is Fahrenheit not Celsius.
 Solution: At line 26 change ""temperature_unit": "fahrenheit"," to ""temperature_unit": "celsius","
+
+Bug 4:
+How it was found: Ran print(get_weather((-33.87, 151.21)) only gives temperature result of the current-weather dict, and not full current-weather dict (temperature, windspeed, winddirection, time, ...)
+Solution: At line 32, remove ["temperature"] so it return full current-weather dict
