@@ -1,9 +1,12 @@
 List of bugs found in "weather.py"
 
 Bug 1: 
-How it was found out: Ran "weather.py" and a SyntaxError appeared
+How it was found: Ran weather.py and a SyntaxError appeared
 Line 30: if response.status_code = 200:
             ^^^^^^^^^^^^^^^^^^^^
     SyntaxError: cannot assign to attribute here. Maybe you meant '==' instead of '='?
-Solution: Changed "=" to "=="
+Solution: At line 30 changed "=" to "=="
 
+Bug 2:
+How it was found: Ran print(get_weather(-33.87, 151.21)) and returned "None". API error: 400. Noticed longitude and latitude values are misplaced
+Solution: At line 23 and 24, swapped the value ""latitude": longitude," to ""latitude": latitude,"; and ""longitude": latitude," to ""longitude": longitude,"
