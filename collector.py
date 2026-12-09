@@ -66,9 +66,8 @@ def summarise_log(log_path):
 # Example test
 if __name__ == "__main__":
     cities = [
-        {"city": "Sydney",    "fetched_at": "2026-05-24T05:05:52+00:00", "weather": {"temperature": 18.4, ...}}, 
-        {"city": "Melbourne", "fetched_at": "2026-05-24T05:10:18+00:00", "weather": {"temperature": 14.7, ...}}, 
-        {"city": "Sydney",    "fetched_at": "2026-05-24T06:00:00+00:00", "weather": {"temperature": 17.9, ...}} 
+        {"name": "Sydney",    "lat": -33.87, "lon": 151.21},
+        {"name": "Melbourne", "lat": -37.81, "lon": 144.96},
     ]
  
     results = fetch_all_cities(cities)
