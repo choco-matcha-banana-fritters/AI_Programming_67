@@ -13,6 +13,7 @@ def generate_report(log_path, output_path):
     total_records = len(records)
     cities = []
     timestamps = []
+    rows = ""
 
     for elem in records:
         city = elem["city"]
@@ -25,29 +26,36 @@ def generate_report(log_path, output_path):
         if city not in cities:
             cities.append(city)
 
-        if not len(cities) > 0:
-            cities_tracked = "None"
-        else:
-            cities_tracked = cities
-
         timestamps.append(fetched_at)
-        sorted_timestamps = sorted(timestamps)
-        if len(sorted_timestamps) > 0:
-            start = sorted_timestamps[0]
-            end = sorted_timestamps[-1]
-            date_range = start + "to" + end
-        else:
-            date_range = "None"
 
         weathercode_description = f"Weather code is {weathercode}"
 
         row = "<tr>"
-        row += "<td>" + city + "</td>"
-        row += "<td>" + fetched_at + "</td>"
-        row += "<td>" + temperature + "</td>"
-        row += "<td>" + windspeed + "</td>"
-        row += "<td>" + weathercode_description + "</td>"
+        row += "<td>" + str(city) + "</td>"
+        row += "<td>" + str(fetched_at) + "</td>"
+        row += "<td>" + str(temperature) + "</td>"
+        row += "<td>" + str(windspeed) + "</td>"
+        row += "<td>" + str(weathercode_description) + "</td>"
+        row += "</tr>\n"
         rows += row
+    
+    sorted_cities = sorted(cities)
+    cities_tracked = ""
+    for city in sorted_cities:
+        if cities_tracked == "":
+            cities_tracked = city
+        else:
+            cities_tracked = cities_tracked + "," + city
+    if cities_tracked == "":
+        cities_tracked = "None"
+
+    sorted_timestamps = sorted(timestamps)
+    if len(sorted_timestamps) > 0:
+        start = sorted_timestamps[0]
+        end = sorted_timestamps[-1]
+        date_range = start + "to" + end
+    else:
+        date_range = "None"
 
     html_content = f"""<!DOCTYPE html>
 <html>
