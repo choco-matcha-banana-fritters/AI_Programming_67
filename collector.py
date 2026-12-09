@@ -23,6 +23,15 @@ def fetch_all_cities(cities):
             results.append(data)
     return results
 
+def update_log(log_path, new_results):
+    log_data = []
+
+    for item in new_results:
+        log_data.append(item)
+
+    with open(log_path, 'w') as final:
+        json.dump(log_data, final, indent=2)
+
 # Example test
 if __name__ == "__main__":
     cities = [
