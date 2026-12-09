@@ -16,12 +16,16 @@ def generate_report(log_path, output_path):
     rows = ""
 
     for elem in records:
-        city = elem["city"]
-        fetched_at = elem["fetched_at"]
-        weather = elem["weather"]
-        temperature = elem["weather"]["temperature"]
-        windspeed = elem["weather"]["windspeed"]
-        weathercode = elem["weather"]["weathercode"]
+        city = elem.get("city")
+        fetched_at = elem.get("fetched_at")
+        weather = elem.get("weather")
+
+        if city is None or fetched_at is None or not isinstance(weather, dict):
+            continue
+
+        temperature = weather.get("temperature")
+        windspeed = weather.get("windspeed")
+        weathercode = weather.get("weathercode")
 
         if city not in cities:
             cities.append(city)
@@ -53,7 +57,7 @@ def generate_report(log_path, output_path):
     if len(sorted_timestamps) > 0:
         start = sorted_timestamps[0]
         end = sorted_timestamps[-1]
-        date_range = start+"to"+end
+        date_range = f"{start} to {end}"
     else:
         date_range = "None"
 
