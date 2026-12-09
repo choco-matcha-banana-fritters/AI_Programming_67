@@ -24,7 +24,11 @@ def fetch_all_cities(cities):
     return results
 
 def update_log(log_path, new_results):
-    log_data = []
+    try:
+        with open(log_path, 'r') as file:
+            log_data = json.load(file)
+    except FileNotFoundError:
+        log_data = []
 
     for item in new_results:
         log_data.append(item)
@@ -37,6 +41,14 @@ def summarise_log(log_path):
         records = json.load(file)
 
     total_records = len(records)
+    if total_records == 0:
+        summarise_dict_empty = {
+            "total_records" : 0,
+            "cities_tracked" : [],
+            "latest_fetch" : None,
+            "avg_temperature" : None,
+        }
+        return summarise_dict_empty
     latest_fetch = None
     temp_total = 0.0
     cities_list = []
