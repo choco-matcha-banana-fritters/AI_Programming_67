@@ -32,11 +32,43 @@ def update_log(log_path, new_results):
     with open(log_path, 'w') as final:
         json.dump(log_data, final, indent=2)
 
+def summarise_log(log_path):
+    with open(log_path, 'r') as file:
+        records = json.load(file)
+
+    total_records = len(records)
+    latest_fetch = None
+    temp_total = 0.0
+    cities_list = []
+    for elem in records:
+        if elem["city"] not in cities_list:
+            cities_list.append(elem["city"])
+        
+        if latest_fetch is None or elem["fetched_at"] > latest_fetch:
+                latest_fetch = elem["fetched_at"]
+
+        temp_total = temp_total + elem["weather"]["temperature"]
+    
+    cities_tracked = sorted(cities_list)
+
+    avg_temperature = round(temp_total / total_records, 2)
+
+    summarise_dict = {
+        "total_records" : total_records,
+        "cities_tracked" : cities_tracked,
+        "latest_fetch" : latest_fetch,
+        "avg_temperature" : avg_temperature,
+    }
+
+    return summarise_dict
+
+
 # Example test
 if __name__ == "__main__":
     cities = [
-        {"name": "Sydney",    "lat": -33.87, "lon": 151.21},
-        {"name": "Melbourne", "lat": -37.81, "lon": 144.96},
+        {"city": "Sydney",    "fetched_at": "2026-05-24T05:05:52+00:00", "weather": {"temperature": 18.4, ...}}, 
+        {"city": "Melbourne", "fetched_at": "2026-05-24T05:10:18+00:00", "weather": {"temperature": 14.7, ...}}, 
+        {"city": "Sydney",    "fetched_at": "2026-05-24T06:00:00+00:00", "weather": {"temperature": 17.9, ...}} 
     ]
  
     results = fetch_all_cities(cities)
